@@ -1,0 +1,73 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Machine Monitoring{% endblock %}
+{% block breadcrumb %}Machine Monitoring{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><h1>Machine Monitoring</h1><p>Live telemetry and AI-predicted health for every machine on the floor.</p></div>
+    <div class="page-actions">
+      <div class="tabs-pill">
+        <button class="active">All (9)</button><button>Running</button><button>Maintenance</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-16" style="padding:18px 22px;border-left:3px solid var(--red)" data-aos="fade-up">
+    <div class="flex items-center gap-12">
+      <i class="fa-solid fa-brain" style="color:var(--primary);font-size:18px"></i>
+      <div><strong style="font-size:14px">AI Predictive Maintenance</strong> — <span class="text-muted" style="font-size:13.5px">{{ predictive|length }} machines flagged for review this week.</span></div>
+    </div>
+    <div class="grid mt-16" style="grid-template-columns:repeat(2,1fr)">
+      {% for p in predictive %}
+      <div class="flex gap-12" style="padding:12px;border-radius:12px;background:var(--surface-2)">
+        <span class="badge {{ 'badge-red' if p.risk=='High' else ('badge-amber' if p.risk=='Medium' else 'badge-blue') }}" style="height:fit-content">{{ p.risk }}</span>
+        <div>
+          <div style="font-size:13px;font-weight:600">{{ p.machine }} <span class="mono text-muted" style="font-size:11px">({{ p.id }})</span></div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:3px">{{ p.msg }}</div>
+          <div style="font-size:11px;color:var(--text-faint);margin-top:4px">ETA: {{ p.eta }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="grid machine-grid mt-24">
+    {% for m in machines %}
+    <div class="card machine-card" data-aos="fade-up">
+      <div class="mc-top">
+        <div>
+          <div class="mc-id">{{ m.id }} · {{ m.line }}</div>
+          <h3>{{ m.name }}</h3>
+        </div>
+        <div class="health-ring">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle class="hr-bg" cx="26" cy="26" r="20"></circle>
+            <circle class="hr-val" cx="26" cy="26" r="20"
+              stroke="{{ '#10B981' if m.health>=85 else ('#F59E0B' if m.health>=60 else '#EF4444') }}"
+              stroke-dasharray="125.6"
+              stroke-dashoffset="{{ 125.6 - (125.6*m.health/100) }}"></circle>
+          </svg>
+          <div class="hr-txt">{{ m.health }}%</div>
+        </div>
+      </div>
+
+      <div class="mt-16">
+        {% if m.status=='running' %}<span class="badge badge-green"><span class="pulse-dot green" style="animation:none"></span>Running</span>
+        {% elif m.status=='idle' %}<span class="badge badge-blue"><span class="badge-dot"></span>Idle</span>
+        {% elif m.status=='maintenance' %}<span class="badge badge-amber"><span class="badge-dot"></span>Maintenance</span>
+        {% else %}<span class="badge badge-red"><span class="badge-dot"></span>Stopped</span>{% endif %}
+      </div>
+
+      <div class="mc-metrics">
+        <div class="mc-metric"><div class="v">{{ m.temp }}°C</div><div class="l">Temp</div></div>
+        <div class="mc-metric"><div class="v">{{ m.vibration }}</div><div class="l">Vibration</div></div>
+        <div class="mc-metric"><div class="v">{{ m.power }}kW</div><div class="l">Power</div></div>
+      </div>
+
+      <button class="btn btn-ghost btn-sm btn-block"><i class="fa-solid fa-chart-simple"></i> View Details</button>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

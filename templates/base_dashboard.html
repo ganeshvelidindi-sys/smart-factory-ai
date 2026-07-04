@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Dashboard{% endblock %} · Smart Factory AI</title>
+<meta name="description" content="Smart Factory AI — Industry 4.0 &amp; 5.0 digital factory management platform for MSMEs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏭</text></svg>">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body class="app">
+
+<div class="sb-overlay" id="sb-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sb-head">
+    <div class="brand-mark"><i class="fa-solid fa-industry"></i></div>
+    <span class="brand-txt">Smart Factory <span style="color:var(--primary)">AI</span></span>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-group-label">Main</div>
+    <a href="{{ url_for('dashboard') }}" class="sb-link {{ 'active' if active=='dashboard' }}"><i class="fa-solid fa-grip"></i><span>Dashboard</span></a>
+    <a href="{{ url_for('production') }}" class="sb-link {{ 'active' if active=='production' }}"><i class="fa-solid fa-gauge-high"></i><span>Production Monitoring</span></a>
+    <a href="{{ url_for('machines') }}" class="sb-link {{ 'active' if active=='machines' }}"><i class="fa-solid fa-robot"></i><span>Machine Monitoring</span> <span class="sb-badge">2</span></a>
+    <a href="{{ url_for('quality') }}" class="sb-link {{ 'active' if active=='quality' }}"><i class="fa-solid fa-magnifying-glass-chart"></i><span>Quality Inspection</span></a>
+
+    <div class="sb-group-label">Management</div>
+    <a href="{{ url_for('inventory') }}" class="sb-link {{ 'active' if active=='inventory' }}"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+    <a href="{{ url_for('employees') }}" class="sb-link {{ 'active' if active=='employees' }}"><i class="fa-solid fa-users"></i><span>Employees</span></a>
+
+    <div class="sb-group-label">Insights</div>
+    <a href="{{ url_for('analytics') }}" class="sb-link {{ 'active' if active=='analytics' }}"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a href="{{ url_for('reports') }}" class="sb-link {{ 'active' if active=='reports' }}"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a>
+
+    <div class="sb-group-label">System</div>
+    <a href="{{ url_for('settings') }}" class="sb-link {{ 'active' if active=='settings' }}"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+
+  <div class="sb-foot">
+    <div class="dropdown">
+      <div class="sb-user dropdown-trigger" style="cursor:pointer">
+        <div class="sb-avatar">{{ (session.get('name') or 'Admin User')[:2]|upper }}</div>
+        <div class="sb-user-txt">
+          <div class="sb-user-name">{{ session.get('name', 'Admin User') }}</div>
+          <div class="sb-user-role">{{ session.get('role', 'Administrator') }}</div>
+        </div>
+      </div>
+      <div class="dropdown-menu" style="bottom:calc(100% + 10px); top:auto;">
+        <a href="{{ url_for('settings') }}" class="dd-link"><i class="fa-solid fa-user mono" style="margin-right:8px"></i>My Profile</a>
+        <a href="{{ url_for('settings') }}" class="dd-link"><i class="fa-solid fa-gear" style="margin-right:8px"></i>Settings</a>
+        <div class="dd-divider"></div>
+        <a href="#" class="dd-link danger" data-logout="{{ url_for('login') }}"><i class="fa-solid fa-right-from-bracket" style="margin-right:8px"></i>Sign Out</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="app-main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-icon" id="sidebar-mobile-btn" style="display:none" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <button class="btn-icon" id="sidebar-collapse-btn" aria-label="Collapse sidebar"><i class="fa-solid fa-bars-staggered"></i></button>
+      <div class="breadcrumb">
+        <span>Smart Factory</span><i class="fa-solid fa-chevron-right" style="font-size:9px"></i>
+        <span class="current">{% block breadcrumb %}Dashboard{% endblock %}</span>
+      </div>
+    </div>
+    <div class="topbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search machines, orders, reports…">
+      <kbd>⌘K</kbd>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-icon-btn theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <div class="dropdown">
+        <button class="tb-icon-btn dropdown-trigger" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="dot"></span></button>
+        <div class="dropdown-menu wide">
+          <div class="dd-head">Notifications <span id="notif-count">4</span></div>
+          <div id="notif-list"></div>
+          <div class="dd-divider"></div>
+          <a href="#" class="dd-link" style="text-align:center;color:var(--primary)">View all notifications</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <div class="tb-profile dropdown-trigger">
+          <div class="sb-avatar">{{ (session.get('name') or 'Admin User')[:2]|upper }}</div>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </div>
+        <div class="dropdown-menu">
+          <div class="dd-head">{{ session.get('name', 'Admin User') }}<span>{{ session.get('role','Administrator') }}</span></div>
+          <a href="{{ url_for('settings') }}" class="dd-link"><i class="fa-solid fa-user" style="margin-right:8px"></i>My Profile</a>
+          <a href="{{ url_for('settings') }}" class="dd-link"><i class="fa-solid fa-sliders" style="margin-right:8px"></i>Preferences</a>
+          <div class="dd-divider"></div>
+          <a href="#" class="dd-link danger" data-logout="{{ url_for('login') }}"><i class="fa-solid fa-right-from-bracket" style="margin-right:8px"></i>Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<!-- AI ASSISTANT WIDGET -->
+<button class="ai-fab" id="ai-fab" aria-label="Open AI assistant"><span class="ping"></span><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-panel-head">
+    <div class="ai-ico"><i class="fa-solid fa-robot"></i></div>
+    <div style="flex:1"><strong>Factory AI Assistant</strong><small>Predictive insights, on demand</small></div>
+    <button class="btn-icon" id="ai-close" style="background:rgba(255,255,255,.15);color:#fff"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="ai-msgs" id="ai-msgs">
+    <div class="ai-msg bot">Hi! I'm monitoring your factory in real time. Ask me about machine health, inventory, quality, or production forecasts.</div>
+  </div>
+  <div class="ai-suggest">
+    <button>Any machine failure risk?</button>
+    <button>Production forecast</button>
+    <button>Low stock items</button>
+  </div>
+  <div class="ai-input-row">
+    <input type="text" id="ai-input" placeholder="Ask the AI assistant…">
+    <button id="ai-send"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<div id="toast-stack"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/data.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% block page_js %}{% endblock %}
+<script>
+  if(window.innerWidth <= 900) document.getElementById('sidebar-mobile-btn').style.display='flex';
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Inventory{% endblock %}
+{% block breadcrumb %}Inventory{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><h1>Inventory Management</h1><p>Raw materials, stock health, suppliers and purchase orders.</p></div>
+    <div class="page-actions">
+      <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Purchase Order</button>
+    </div>
+  </div>
+
+  <div class="grid stat-row">
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-boxes-stacked"></i></div><div class="stat-label">SKUs Tracked</div><div class="stat-value">{{ inventory|length }}</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--red-100);color:#B91C1C"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="stat-label">Low / Critical Stock</div><div class="stat-value">{{ low_count }}</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-truck"></i></div><div class="stat-label">Open Purchase Orders</div><div class="stat-value">{{ purchase_orders|length }}</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-handshake"></i></div><div class="stat-label">Active Suppliers</div><div class="stat-value">{{ suppliers|length }}</div></div>
+  </div>
+
+  <div class="card mt-24" data-aos="fade-up">
+    <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Raw Materials &amp; Stock Levels</h3></div>
+    <div class="table-wrap" style="border:none">
+      <table class="data-table">
+        <thead><tr><th>SKU</th><th>Material</th><th>Category</th><th>Stock</th><th style="min-width:160px">Level</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for i in inventory %}
+          {% set pct = (i.stock / (i.reorder*2) * 100) if i.reorder else 100 %}
+          {% set pct = 100 if pct > 100 else pct %}
+          <tr>
+            <td class="mono">{{ i.sku }}</td>
+            <td>{{ i.name }}</td>
+            <td class="text-muted">{{ i.category }}</td>
+            <td class="mono">{{ i.stock }} {{ i.unit }}</td>
+            <td>
+              <div class="progress thin"><span style="width:{{ pct }}%;background:{{ '#EF4444' if i.status=='critical' else ('#F59E0B' if i.status=='low' else '#10B981') }}"></span></div>
+            </td>
+            <td>
+              {% if i.status=='ok' %}<span class="badge badge-green"><span class="badge-dot"></span>Healthy</span>
+              {% elif i.status=='low' %}<span class="badge badge-amber"><span class="badge-dot"></span>Low Stock</span>
+              {% else %}<span class="badge badge-red"><span class="badge-dot"></span>Critical</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:1fr 1fr">
+    <div class="card" data-aos="fade-up">
+      <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Suppliers</h3></div>
+      <div class="table-wrap" style="border:none">
+        <table class="data-table">
+          <thead><tr><th>Supplier</th><th>Category</th><th>Rating</th><th>Lead Time</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for s in suppliers %}
+            <tr>
+              <td style="font-weight:600">{{ s.name }}</td>
+              <td class="text-muted">{{ s.category }}</td>
+              <td class="mono"><i class="fa-solid fa-star" style="color:var(--amber);font-size:11px"></i> {{ s.rating }}</td>
+              <td class="mono">{{ s.leadTime }}</td>
+              <td>{% if s.status=='active' %}<span class="badge badge-green"><span class="badge-dot"></span>Active</span>{% else %}<span class="badge badge-amber"><span class="badge-dot"></span>Delayed</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+      <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Purchase Orders</h3></div>
+      <div class="table-wrap" style="border:none">
+        <table class="data-table">
+          <thead><tr><th>PO #</th><th>Item</th><th>Qty</th><th>ETA</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for po in purchase_orders %}
+            <tr>
+              <td class="mono">{{ po.id }}</td>
+              <td>{{ po.item }}</td>
+              <td class="mono">{{ po.qty }}</td>
+              <td class="mono text-muted">{{ po.eta }}</td>
+              <td>
+                {% if po.status=='delivered' %}<span class="badge badge-green"><span class="badge-dot"></span>Delivered</span>
+                {% elif po.status=='in-transit' %}<span class="badge badge-blue"><span class="badge-dot"></span>In Transit</span>
+                {% else %}<span class="badge badge-amber"><span class="badge-dot"></span>Pending</span>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

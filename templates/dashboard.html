@@ -1,0 +1,121 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page">
+
+  <div class="page-head">
+    <div>
+      <h1>Welcome back, {{ session.get('name','Admin').split(' ')[0] }} 👋</h1>
+      <p>Here's what's happening across your factory floor today — {{ today }}.</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-outline btn-sm"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+      <button class="btn btn-primary btn-sm"><i class="fa-solid fa-download"></i> Export Report</button>
+    </div>
+  </div>
+
+  <div class="grid stat-row">
+    <div class="card stat-card" data-aos="fade-up">
+      <div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-industry"></i></div>
+      <div class="stat-label">Today's Production</div>
+      <div class="stat-value"><span data-counter="{{ kpi.today_production }}">0</span> units</div>
+      <div class="stat-delta up"><i class="fa-solid fa-arrow-up"></i> 6.4% vs yesterday</div>
+    </div>
+    <div class="card stat-card" data-aos="fade-up" data-aos-delay="50">
+      <div class="stat-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-boxes-stacked"></i></div>
+      <div class="stat-label">Monthly Production</div>
+      <div class="stat-value"><span data-counter="{{ kpi.monthly_production }}">0</span></div>
+      <div class="stat-delta up"><i class="fa-solid fa-arrow-up"></i> 3.1% vs last month</div>
+    </div>
+    <div class="card stat-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="stat-icon" style="background:var(--amber-100);color:#B45309"><i class="fa-solid fa-robot"></i></div>
+      <div class="stat-label">Machines Running</div>
+      <div class="stat-value">{{ kpi.machines_running }}<span style="font-size:15px;color:var(--text-muted)">/{{ kpi.machines_total }}</span></div>
+      <div class="stat-delta down"><i class="fa-solid fa-arrow-down"></i> 2 in maintenance</div>
+    </div>
+    <div class="card stat-card" data-aos="fade-up" data-aos-delay="150">
+      <div class="stat-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-users"></i></div>
+      <div class="stat-label">Workers Present</div>
+      <div class="stat-value">{{ kpi.workers_present }}<span style="font-size:15px;color:var(--text-muted)">/{{ kpi.workers_total }}</span></div>
+      <div class="stat-delta up"><i class="fa-solid fa-arrow-up"></i> 1.8% attendance</div>
+    </div>
+    <div class="card stat-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-warehouse"></i></div>
+      <div class="stat-label">Inventory Value</div>
+      <div class="stat-value">₹{{ kpi.inventory_value }} Cr</div>
+      <div class="stat-delta up"><i class="fa-solid fa-arrow-up"></i> 2.2% this week</div>
+    </div>
+    <div class="card stat-card" data-aos="fade-up" data-aos-delay="250">
+      <div class="stat-icon" style="background:var(--red-100);color:#B91C1C"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="stat-label">Open Alerts</div>
+      <div class="stat-value">{{ kpi.open_alerts }}</div>
+      <div class="stat-delta down"><i class="fa-solid fa-arrow-down"></i> 12.5% vs last week</div>
+    </div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:2fr 1fr">
+    <div class="card chart-card" data-aos="fade-up">
+      <div class="cc-head">
+        <div><h3>Production — Target vs Actual</h3><div class="cc-sub">Last 7 days, all lines combined</div></div>
+        <div class="tabs-pill"><button class="active">Week</button><button>Month</button></div>
+      </div>
+      <div style="height:280px"><canvas id="chart-production"></canvas></div>
+    </div>
+    <div class="card chart-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="cc-head"><div><h3>Machine Status</h3><div class="cc-sub">40 machines total</div></div></div>
+      <div style="height:280px"><canvas id="chart-machine-status"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:1fr 1fr">
+    <div class="card" data-aos="fade-up">
+      <div style="padding:20px 20px 4px" class="flex justify-between items-center">
+        <h3 style="font-size:15px;font-weight:700">Live Alerts</h3>
+        <span class="badge badge-red"><span class="badge-dot"></span>{{ alerts|length }} active</span>
+      </div>
+      <div style="padding:8px 12px 16px">
+        {% for a in alerts %}
+        <div class="flex gap-12 items-center" style="padding:12px 8px;border-bottom:1px solid var(--border)">
+          <div style="width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:{{'var(--red-100)' if a.level=='critical' else ('var(--amber-100)' if a.level=='warning' else 'var(--primary-100)')}};color:{{'#B91C1C' if a.level=='critical' else ('#B45309' if a.level=='warning' else '#1D4ED8')}}">
+            <i class="fa-solid {{ a.icon }}"></i>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:600">{{ a.title }}</div>
+            <div style="font-size:11.5px;color:var(--text-faint);margin-top:2px">{{ a.time }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+      <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Recent Activity</h3></div>
+      <div style="padding:8px 12px 16px">
+        {% for a in activities %}
+        <div class="flex gap-12" style="padding:12px 8px;border-bottom:1px solid var(--border)">
+          <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface-2);font-size:12px">
+            <i class="fa-solid {{ a.icon }}"></i>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px"><strong>{{ a.user }}</strong> <span class="text-muted">{{ a.action }}</span></div>
+            <div style="font-size:11.5px;color:var(--text-faint);margin-top:2px">{{ a.time }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+  window.__rebuildCharts = function(){
+    renderProductionTrend('chart-production');
+    renderMachineStatusDonut('chart-machine-status');
+  };
+  window.__rebuildCharts();
+</script>
+{% endblock %}

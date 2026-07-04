@@ -1,0 +1,80 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Production Monitoring{% endblock %}
+{% block breadcrumb %}Production Monitoring{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><h1>Production Monitoring</h1><p>Track orders, throughput and efficiency across every line.</p></div>
+    <div class="page-actions">
+      <button class="btn btn-outline btn-sm"><i class="fa-solid fa-filter"></i> Filter</button>
+      <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Order</button>
+    </div>
+  </div>
+
+  <div class="grid stat-row">
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-layer-group"></i></div>
+      <div class="stat-label">Total Orders</div>
+      <div class="stat-value">{{ prod.total }}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-check"></i></div>
+      <div class="stat-label">Completed</div>
+      <div class="stat-value">{{ prod.completed }}</div>
+      <div class="stat-delta up"><i class="fa-solid fa-arrow-up"></i> 83.8% of total</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:var(--amber-100);color:#B45309"><i class="fa-solid fa-hourglass-half"></i></div>
+      <div class="stat-label">Pending</div>
+      <div class="stat-value">{{ prod.pending }}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:var(--red-100);color:#B91C1C"><i class="fa-solid fa-ban"></i></div>
+      <div class="stat-label">Rejected</div>
+      <div class="stat-value">{{ prod.rejected }}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-bullseye"></i></div>
+      <div class="stat-label">Efficiency</div>
+      <div class="stat-value">{{ prod.efficiency }}%</div>
+    </div>
+  </div>
+
+  <div class="card chart-card mt-24" data-aos="fade-up">
+    <div class="cc-head">
+      <div><h3>Target vs Actual Output</h3><div class="cc-sub">Units produced per day, current week</div></div>
+      <div class="tabs-pill"><button class="active">Daily</button><button>Weekly</button><button>Monthly</button></div>
+    </div>
+    <div style="height:300px"><canvas id="chart-target-actual"></canvas></div>
+  </div>
+
+  <div class="card mt-24" data-aos="fade-up">
+    <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Daily Production Reports</h3></div>
+    <div class="table-wrap" style="border:none">
+      <table class="data-table">
+        <thead><tr><th>Date</th><th>Shift</th><th>Target</th><th>Actual</th><th>Rejects</th><th>Efficiency</th></tr></thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td class="mono">{{ r.date }}</td>
+            <td>Shift {{ r.shift }}</td>
+            <td class="mono">{{ r.target }}</td>
+            <td class="mono">{{ r.actual }}</td>
+            <td class="mono">{{ r.rejects }}</td>
+            <td><span class="badge {{ 'badge-green' if r.efficiency>=97 else 'badge-amber' }}"><span class="badge-dot"></span>{{ r.efficiency }}%</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+  window.__rebuildCharts = function(){ renderTargetActualBar('chart-target-actual'); };
+  window.__rebuildCharts();
+</script>
+{% endblock %}

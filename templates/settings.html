@@ -1,0 +1,103 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Settings{% endblock %}
+{% block breadcrumb %}Settings{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-head"><div><h1>Settings</h1><p>Manage your profile, preferences and security.</p></div></div>
+
+  <div class="grid" style="grid-template-columns:220px 1fr;align-items:start">
+    <div class="card" style="padding:10px">
+      <button class="sb-link active settings-tab-btn" data-tab="profile" style="width:100%;text-align:left"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+      <button class="sb-link settings-tab-btn" data-tab="notifications" style="width:100%;text-align:left"><i class="fa-solid fa-bell"></i><span>Notifications</span></button>
+      <button class="sb-link settings-tab-btn" data-tab="appearance" style="width:100%;text-align:left"><i class="fa-solid fa-palette"></i><span>Appearance</span></button>
+      <button class="sb-link settings-tab-btn" data-tab="language" style="width:100%;text-align:left"><i class="fa-solid fa-language"></i><span>Language</span></button>
+      <button class="sb-link settings-tab-btn" data-tab="security" style="width:100%;text-align:left"><i class="fa-solid fa-shield-halved"></i><span>Security</span></button>
+    </div>
+
+    <div>
+      <div class="card settings-panel" data-panel="profile" style="padding:28px">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Profile Information</h3>
+        <div class="flex items-center gap-16" style="margin-bottom:26px">
+          <div class="sb-avatar" style="width:64px;height:64px;font-size:20px">{{ (session.get('name') or 'Admin User')[:2]|upper }}</div>
+          <div><button class="btn btn-outline btn-sm">Change Photo</button></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="field"><label>Full Name</label><input class="input" value="{{ session.get('name','Admin User') }}"></div>
+          <div class="field"><label>Role</label><input class="input" value="{{ session.get('role','Administrator') }}" disabled></div>
+          <div class="field"><label>Email Address</label><input class="input" type="email" value="admin@smartfactory.ai"></div>
+          <div class="field"><label>Phone Number</label><input class="input" value="+91 98765 43210"></div>
+          <div class="field"><label>Department</label><input class="input" value="Plant Operations"></div>
+          <div class="field"><label>Employee ID</label><input class="input" value="EMP-001" disabled></div>
+        </div>
+        <button class="btn btn-primary save-btn">Save Changes</button>
+      </div>
+
+      <div class="card settings-panel" data-panel="notifications" style="padding:28px;display:none">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Notification Preferences</h3>
+        {% for n in ['Machine failure alerts','Low stock warnings','Quality inspection failures','Daily production summary','Employee leave requests','Weekly analytics digest'] %}
+        <div class="flex justify-between items-center" style="padding:14px 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-size:14px;font-weight:600">{{ n }}</div><div style="font-size:12.5px;color:var(--text-muted)">Get notified instantly on the dashboard and by email</div></div>
+          <label class="switch"><input type="checkbox" {{ 'checked' if loop.index <= 4 }}><span class="slider-toggle"></span></label>
+        </div>
+        {% endfor %}
+        <button class="btn btn-primary save-btn mt-24">Save Changes</button>
+      </div>
+
+      <div class="card settings-panel" data-panel="appearance" style="padding:28px;display:none">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Appearance</h3>
+        <div class="flex justify-between items-center" style="padding:14px 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-size:14px;font-weight:600">Dark Mode</div><div style="font-size:12.5px;color:var(--text-muted)">Switch between light and dark themes</div></div>
+          <label class="switch"><input type="checkbox" class="theme-toggle-switch"><span class="slider-toggle"></span></label>
+        </div>
+        <div class="flex justify-between items-center" style="padding:14px 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-size:14px;font-weight:600">Compact Sidebar</div><div style="font-size:12.5px;color:var(--text-muted)">Collapse the sidebar to icons only by default</div></div>
+          <label class="switch"><input type="checkbox" id="compact-sidebar-toggle"><span class="slider-toggle"></span></label>
+        </div>
+      </div>
+
+      <div class="card settings-panel" data-panel="language" style="padding:28px;display:none">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Language &amp; Region</h3>
+        <div class="field">
+          <label>Display Language</label>
+          <select class="select">
+            <option>English</option><option>हिंदी (Hindi)</option><option>मराठी (Marathi)</option><option>ગુજરાતી (Gujarati)</option><option>தமிழ் (Tamil)</option>
+          </select>
+        </div>
+        <div class="field"><label>Time Zone</label><select class="select"><option>(GMT+5:30) India Standard Time</option></select></div>
+        <div class="field"><label>Date Format</label><select class="select"><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option></select></div>
+        <button class="btn btn-primary save-btn">Save Changes</button>
+      </div>
+
+      <div class="card settings-panel" data-panel="security" style="padding:28px;display:none">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Security</h3>
+        <div class="field"><label>Current Password</label><input class="input" type="password" placeholder="••••••••"></div>
+        <div class="field"><label>New Password</label><input class="input" type="password" placeholder="••••••••"></div>
+        <div class="field"><label>Confirm New Password</label><input class="input" type="password" placeholder="••••••••"></div>
+        <button class="btn btn-primary save-btn">Update Password</button>
+        <div class="mt-24" style="border-top:1px solid var(--border);padding-top:20px">
+          <div class="flex justify-between items-center">
+            <div><div style="font-size:14px;font-weight:600">Two-Factor Authentication</div><div style="font-size:12.5px;color:var(--text-muted)">Add an extra layer of security to your account</div></div>
+            <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+  document.querySelectorAll('.settings-tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.settings-tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.settings-panel').forEach(p=> p.style.display = (p.dataset.panel === btn.dataset.tab) ? 'block' : 'none');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> toast('Changes saved', 'Your settings have been updated.', 'success'));
+  });
+</script>
+{% endblock %}

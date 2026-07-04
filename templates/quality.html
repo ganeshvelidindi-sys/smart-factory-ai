@@ -1,0 +1,133 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Quality Inspection{% endblock %}
+{% block breadcrumb %}Quality Inspection{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><h1>AI Quality Inspection</h1><p>Upload a product image for instant AI-powered defect detection.</p></div>
+  </div>
+
+  <div class="grid stat-row">
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-clipboard-check"></i></div><div class="stat-label">Inspected Today</div><div class="stat-value">312</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-check-double"></i></div><div class="stat-label">Pass Rate</div><div class="stat-value">94.2%</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--red-100);color:#B91C1C"><i class="fa-solid fa-xmark"></i></div><div class="stat-label">Fail Rate</div><div class="stat-value">5.8%</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-star"></i></div><div class="stat-label">Avg Quality Score</div><div class="stat-value">91.6</div></div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:1fr 1fr">
+    <div class="card" style="padding:24px" data-aos="fade-up">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">1. Upload Product Image</h3>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="file-input" accept="image/*" style="display:none">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <div style="font-weight:600;font-size:14.5px">Drag &amp; drop an image, or click to browse</div>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px">Supports JPG, PNG · Max 10MB</div>
+      </div>
+      <button class="btn btn-primary btn-block mt-24" id="detect-btn" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> Run AI Defect Detection</button>
+    </div>
+
+    <div class="card" style="padding:24px" data-aos="fade-up" data-aos-delay="100">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">2. AI Analysis Result</h3>
+      <div class="scan-preview" id="scan-preview">
+        <div style="text-align:center;color:var(--text-faint)">
+          <i class="fa-solid fa-image" style="font-size:32px;margin-bottom:10px"></i>
+          <div style="font-size:13px">Upload an image to begin inspection</div>
+        </div>
+      </div>
+      <div id="result-panel" style="display:none;margin-top:18px;text-align:center">
+        <span id="result-badge" class="result-badge"></span>
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:18px;gap:12px">
+          <div style="background:var(--surface-2);border-radius:12px;padding:12px">
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em">Quality Score</div>
+            <div id="result-score" style="font-family:var(--font-mono);font-size:22px;font-weight:700;margin-top:4px">—</div>
+          </div>
+          <div style="background:var(--surface-2);border-radius:12px;padding:12px">
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em">Finding</div>
+            <div id="result-defect" style="font-size:13px;font-weight:600;margin-top:6px">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-24" data-aos="fade-up">
+    <div style="padding:20px 20px 4px" class="flex justify-between items-center">
+      <h3 style="font-size:15px;font-weight:700">Inspection History</h3>
+      <button class="btn btn-ghost btn-sm"><i class="fa-solid fa-download"></i> Export</button>
+    </div>
+    <div class="table-wrap" style="border:none">
+      <table class="data-table">
+        <thead><tr><th>Inspection ID</th><th>Product</th><th>Date</th><th>Score</th><th>Result</th></tr></thead>
+        <tbody>
+          {% for q in inspections %}
+          <tr>
+            <td class="mono">{{ q.id }}</td>
+            <td>{{ q.product }}</td>
+            <td class="mono text-muted">{{ q.date }}</td>
+            <td class="mono">{{ q.score }}%</td>
+            <td>{% if q.result=='pass' %}<span class="badge badge-green"><span class="badge-dot"></span>Pass</span>{% else %}<span class="badge badge-red"><span class="badge-dot"></span>Fail</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+(function(){
+  const zone = document.getElementById('upload-zone');
+  const input = document.getElementById('file-input');
+  const detectBtn = document.getElementById('detect-btn');
+  const preview = document.getElementById('scan-preview');
+  const resultPanel = document.getElementById('result-panel');
+  const resultBadge = document.getElementById('result-badge');
+  const resultScore = document.getElementById('result-score');
+  const resultDefect = document.getElementById('result-defect');
+  let imgDataUrl = null;
+
+  zone.addEventListener('click', ()=> input.click());
+  zone.addEventListener('dragover', (e)=>{ e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', ()=> zone.classList.remove('drag'));
+  zone.addEventListener('drop', (e)=>{
+    e.preventDefault(); zone.classList.remove('drag');
+    if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  input.addEventListener('change', ()=> input.files[0] && handleFile(input.files[0]));
+
+  function handleFile(file){
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      imgDataUrl = e.target.result;
+      preview.innerHTML = `<img src="${imgDataUrl}" style="width:100%;height:260px;object-fit:cover">`;
+      detectBtn.disabled = false;
+      resultPanel.style.display = 'none';
+      toast('Image uploaded', file.name, 'success');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  detectBtn.addEventListener('click', ()=>{
+    detectBtn.disabled = true;
+    detectBtn.innerHTML = '<span class="spinner"></span> Analyzing…';
+    preview.querySelector('img').insertAdjacentHTML('afterend', '<div class="scan-line"></div>');
+    setTimeout(()=>{
+      const score = +(70 + Math.random()*29).toFixed(1);
+      const pass = score >= 80;
+      resultPanel.style.display = 'block';
+      resultBadge.className = 'result-badge ' + (pass ? 'badge-green' : 'badge-red');
+      resultBadge.innerHTML = `<i class="fa-solid ${pass ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i> ${pass ? 'PASS — No Defects Found' : 'FAIL — Defect Detected'}`;
+      resultScore.textContent = score + '%';
+      resultDefect.textContent = pass ? 'None' : ['Surface crack','Dimensional deviation','Discoloration','Edge burr'][Math.floor(Math.random()*4)];
+      detectBtn.disabled = false;
+      detectBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> Run Another Scan';
+      document.querySelector('.scan-line')?.remove();
+      toast(pass ? 'Inspection passed' : 'Defect detected', `Quality score: ${score}%`, pass ? 'success':'error');
+    }, 2200);
+  });
+})();
+</script>
+{% endblock %}

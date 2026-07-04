@@ -1,0 +1,55 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Analytics{% endblock %}
+{% block breadcrumb %}Analytics{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><h1>Analytics</h1><p>Deep insights across production, machines, quality and profitability.</p></div>
+    <div class="page-actions">
+      <div class="tabs-pill"><button class="active">This Month</button><button>Quarter</button><button>Year</button></div>
+    </div>
+  </div>
+
+  <div class="grid stat-row">
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-industry"></i></div><div class="stat-label">Output / Line 1</div><div class="stat-value">3,200</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--amber-100);color:#B45309"><i class="fa-solid fa-bolt"></i></div><div class="stat-label">Peak Power</div><div class="stat-value">460 kWh</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-medal"></i></div><div class="stat-label">Quality Score</div><div class="stat-value">96.9%</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-label">Gross Margin</div><div class="stat-value">30.8%</div></div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:1fr 1fr">
+    <div class="card chart-card" data-aos="fade-up">
+      <div class="cc-head"><div><h3>Quality Score Trend</h3><div class="cc-sub">Last 6 months</div></div></div>
+      <div style="height:260px"><canvas id="chart-quality"></canvas></div>
+    </div>
+    <div class="card chart-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="cc-head"><div><h3>Power Consumption</h3><div class="cc-sub">kWh per day, this week</div></div></div>
+      <div style="height:260px"><canvas id="chart-power"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:1.2fr 1fr">
+    <div class="card chart-card" data-aos="fade-up">
+      <div class="cc-head"><div><h3>Revenue vs Cost</h3><div class="cc-sub">₹ Lakhs, last 6 months</div></div></div>
+      <div style="height:270px"><canvas id="chart-profit"></canvas></div>
+    </div>
+    <div class="card chart-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="cc-head"><div><h3>Output by Production Line</h3></div></div>
+      <div style="height:270px"><canvas id="chart-line-output"></canvas></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+  window.__rebuildCharts = function(){
+    renderQualityTrend('chart-quality');
+    renderPowerChart('chart-power');
+    renderProfitChart('chart-profit');
+    renderLineOutputChart('chart-line-output');
+  };
+  window.__rebuildCharts();
+</script>
+{% endblock %}

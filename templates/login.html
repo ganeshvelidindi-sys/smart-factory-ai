@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In · Smart Factory AI</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+<button class="btn-icon theme-toggle theme-fab" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+
+<div class="auth-wrap">
+  <div class="auth-visual">
+    <svg class="av-grid" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+      <g stroke="rgba(255,255,255,.18)" stroke-width="1">
+        <line x1="40" y1="80" x2="180" y2="140"/><line x1="180" y1="140" x2="320" y2="90"/>
+        <line x1="180" y1="140" x2="150" y2="280"/><line x1="150" y1="280" x2="70" y2="360"/>
+        <line x1="150" y1="280" x2="290" y2="320"/><line x1="290" y1="320" x2="340" y2="430"/>
+        <line x1="150" y1="280" x2="200" y2="420"/>
+      </g>
+      <g>
+        <circle cx="40" cy="80" r="5" fill="#34D399"/>
+        <circle cx="180" cy="140" r="6" fill="#fff"/>
+        <circle cx="320" cy="90" r="5" fill="#34D399"/>
+        <circle cx="150" cy="280" r="6" fill="#fff"/>
+        <circle cx="70" cy="360" r="5" fill="#FBBF24"/>
+        <circle cx="290" cy="320" r="5" fill="#34D399"/>
+        <circle cx="340" cy="430" r="5" fill="#34D399"/>
+        <circle cx="200" cy="420" r="5" fill="#34D399"/>
+      </g>
+    </svg>
+    <div class="av-brand"><div class="brand-mark"><i class="fa-solid fa-industry"></i></div>Smart Factory AI</div>
+    <div class="av-copy">
+      <h2>One platform to run your entire factory floor.</h2>
+      <p>Production, machines, quality and inventory — unified with AI-driven insight, built for Industry 4.0 &amp; 5.0.</p>
+    </div>
+    <div class="av-stats">
+      <div><div class="n">40+</div><div class="l">Machines connected</div></div>
+      <div><div class="n">99.2%</div><div class="l">Uptime tracked</div></div>
+      <div><div class="n">4.9/5</div><div class="l">MSME rating</div></div>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="ac-top">
+        <h1>Welcome back</h1>
+        <p>Sign in to access your factory dashboard.</p>
+      </div>
+
+      <div class="role-tabs" id="role-tabs">
+        <button type="button" class="active" data-role="admin"><i class="fa-solid fa-user-shield"></i> Admin</button>
+        <button type="button" data-role="manager"><i class="fa-solid fa-user-tie"></i> Manager</button>
+        <button type="button" data-role="employee"><i class="fa-solid fa-user"></i> Employee</button>
+      </div>
+
+      <form method="POST" action="{{ url_for('login') }}" id="login-form">
+        <input type="hidden" name="role" id="role-input" value="admin">
+        <div class="field">
+          <label>Email or Username</label>
+          <div class="input-icon-wrap"><i class="fa-solid fa-envelope"></i><input class="input" type="text" name="username" placeholder="admin@smartfactory.ai" required></div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="input-icon-wrap"><i class="fa-solid fa-lock"></i><input class="input" type="password" name="password" placeholder="••••••••" required></div>
+        </div>
+        <div class="auth-row-between">
+          <label class="remember-row"><input type="checkbox" name="remember" style="display:none" id="remember-check">
+            <span class="check-box" id="remember-box"><i class="fa-solid fa-check" style="display:none"></i></span> Remember me
+          </label>
+          <a href="#" class="link-btn" data-open-modal="forgot-modal">Forgot password?</a>
+        </div>
+        {% if error %}<div class="badge badge-red" style="width:100%;justify-content:center;padding:10px;margin-bottom:14px"><span class="badge-dot"></span>Invalid credentials — try the demo logins below</div>{% endif %}
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+
+      <div class="demo-creds">
+        <i class="fa-solid fa-circle-info"></i> <b>Demo credentials</b> —
+        Admin: <b>admin / admin123</b> · Manager: <b>manager / manager123</b> · Employee: <b>employee / employee123</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="forgot-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Reset Password</h3><button class="btn-icon" data-close-modal><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="text-muted" style="font-size:13.5px;margin-bottom:18px">Enter your registered email and we'll send a password reset link.</p>
+    <div class="field"><label>Email Address</label><input class="input" type="email" placeholder="you@company.com"></div>
+    <button class="btn btn-primary btn-block" id="forgot-submit">Send Reset Link</button>
+  </div>
+</div>
+
+<div id="toast-stack"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+  document.querySelectorAll('#role-tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#role-tabs button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('role-input').value = btn.dataset.role;
+      const placeholders = { admin:'admin@smartfactory.ai', manager:'manager@smartfactory.ai', employee:'employee@smartfactory.ai' };
+      document.querySelector('input[name="username"]').placeholder = placeholders[btn.dataset.role];
+    });
+  });
+  const rememberCheck = document.getElementById('remember-check');
+  const rememberBox = document.getElementById('remember-box');
+  rememberBox.addEventListener('click', ()=>{
+    rememberCheck.checked = !rememberCheck.checked;
+    rememberBox.classList.toggle('checked', rememberCheck.checked);
+    rememberBox.querySelector('i').style.display = rememberCheck.checked ? 'block' : 'none';
+  });
+  document.getElementById('login-form').addEventListener('submit', (e)=>{
+    const btn = document.getElementById('login-submit');
+    btn.innerHTML = '<span class="spinner"></span> Signing in…';
+    btn.disabled = true;
+  });
+  document.getElementById('forgot-submit').addEventListener('click', ()=>{
+    closeModal('forgot-modal');
+    toast('Reset link sent', 'Check your inbox for further instructions.', 'success');
+  });
+  {% if error %}toast('Sign in failed', 'Invalid username or password.', 'error');{% endif %}
+</script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Factory AI — Industry 4.0 &amp; 5.0 Platform for MSME Manufacturing</title>
+<meta name="description" content="Smart Factory AI helps small and mid-sized manufacturers digitize production, machines, quality and inventory with real-time monitoring and predictive AI — built for Industry 4.0 &amp; 5.0.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏭</text></svg>">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="pub-nav">
+  <div class="container">
+    <a href="{{ url_for('home') }}" class="brand"><div class="brand-mark"><i class="fa-solid fa-industry"></i></div>Smart Factory <span style="color:var(--primary)">AI</span></a>
+    <div class="pub-nav-links">
+      <a href="#features">Features</a>
+      <a href="#era">Industry 4.0 &amp; 5.0</a>
+      <a href="#how">How it Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="pub-nav-actions">
+      <button class="btn-icon theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <a href="{{ url_for('login') }}" class="btn btn-outline btn-sm">Sign In</a>
+      <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="btn-icon nav-burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-drawer">
+  <div class="scrim"></div>
+  <div class="panel">
+    <a href="#features">Features</a>
+    <a href="#era">Industry 4.0 &amp; 5.0</a>
+    <a href="#how">How it Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="{{ url_for('login') }}" style="color:var(--primary)">Sign In →</a>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Built for MSME Manufacturing</span>
+      <h1>Run your factory floor like a <span class="accent">digital-first</span> enterprise.</h1>
+      <p>Smart Factory AI connects your machines, your people and your production data into one intelligent command center — so small and mid-sized manufacturers can compete like the big players, without an army of IT staff.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Explore Live Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline">Book a Demo</a>
+      </div>
+      <div class="hero-trust">
+        <div><div class="t-num"><span data-counter="500" data-suffix="+">0</span></div><div class="t-label">MSMEs onboarded</div></div>
+        <div><div class="t-num"><span data-counter="38" data-suffix="%">0</span></div><div class="t-label">Avg downtime reduction</div></div>
+        <div><div class="t-num">24/7</div><div class="t-label">AI floor monitoring</div></div>
+      </div>
+    </div>
+
+    <div class="pulse-panel card glass" data-aos="fade-left">
+      <div class="pp-head">
+        <div class="live"><span class="pulse-dot green" style="animation:none"></span> LIVE FACTORY PULSE</div>
+        <span class="badge badge-blue"><span class="badge-dot"></span>9 machines online</span>
+      </div>
+      <div class="pulse-grid">
+        <svg viewBox="0 0 340 220" preserveAspectRatio="xMidYMid meet">
+          <g class="node-line">
+            <line x1="40" y1="40" x2="140" y2="70"/><line x1="140" y1="70" x2="250" y2="45"/>
+            <line x1="140" y1="70" x2="120" y2="150"/><line x1="120" y1="150" x2="50" y2="180"/>
+            <line x1="120" y1="150" x2="210" y2="175"/><line x1="210" y1="175" x2="290" y2="130"/>
+            <line x1="210" y1="175" x2="270" y2="60"/>
+          </g>
+          <circle class="node blue" cx="40" cy="40"/>
+          <circle class="node green node-pulse" cx="140" cy="70"/>
+          <circle class="node green node-pulse" cx="250" cy="45"/>
+          <circle class="node blue" cx="120" cy="150"/>
+          <circle class="node amber node-pulse" cx="50" cy="180"/>
+          <circle class="node green node-pulse" cx="210" cy="175"/>
+          <circle class="node green" cx="290" cy="130"/>
+          <circle class="node green node-pulse" cx="270" cy="60"/>
+        </svg>
+      </div>
+      <div class="pp-metrics">
+        <div class="pp-metric"><div class="m-label">OEE</div><div class="m-value green">87.2%</div></div>
+        <div class="pp-metric"><div class="m-label">Output Today</div><div class="m-value">8,420</div></div>
+        <div class="pp-metric"><div class="m-label">Alerts</div><div class="m-value amber">2 Critical</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VERTICALS STRIP ================= -->
+<section class="logo-strip">
+  <div class="container">
+    <span class="ls-label">Purpose-built for every manufacturing vertical</span>
+    <div class="ls-items">
+      <span><i class="fa-solid fa-car"></i> Auto Components</span>
+      <span><i class="fa-solid fa-shirt"></i> Textiles</span>
+      <span><i class="fa-solid fa-box"></i> Packaging</span>
+      <span><i class="fa-solid fa-pills"></i> Pharma Moulding</span>
+      <span><i class="fa-solid fa-gears"></i> Metal Fabrication</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Platform</span>
+      <h2>Everything your factory needs, in one place</h2>
+      <p>From the shop floor to the boardroom — production, machines, quality, inventory, people and analytics, unified.</p>
+    </div>
+    <div class="grid feature-grid">
+      <div class="card feature-card" data-aos="fade-up">
+        <div class="f-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-gauge-high"></i></div>
+        <h3>Real-Time Production Monitoring</h3>
+        <p>Track output, target vs actual, rejections and shift-wise efficiency the moment it happens on the floor.</p>
+      </div>
+      <div class="card feature-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="f-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-brain"></i></div>
+        <h3>AI Predictive Maintenance</h3>
+        <p>Catch bearing wear, overheating and pressure anomalies days before they cause unplanned downtime.</p>
+      </div>
+      <div class="card feature-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="f-icon" style="background:var(--amber-100);color:#B45309"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h3>AI Quality Inspection</h3>
+        <p>Upload a product photo and get an instant pass/fail score with defect classification.</p>
+      </div>
+      <div class="card feature-card" data-aos="fade-up">
+        <div class="f-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <h3>Smart Inventory Management</h3>
+        <p>Live stock levels, automatic low-stock alerts, supplier tracking and purchase order visibility.</p>
+      </div>
+      <div class="card feature-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="f-icon" style="background:rgba(236,72,153,.14);color:#DB2777"><i class="fa-solid fa-users"></i></div>
+        <h3>Workforce Management</h3>
+        <p>Attendance, shift planning, performance scoring and leave management for every department.</p>
+      </div>
+      <div class="card feature-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="f-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Deep Analytics &amp; Reports</h3>
+        <p>Daily, weekly, monthly and yearly reports — exportable to PDF or Excel in one click.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRY 4.0 / 5.0 ================= -->
+<section class="section" id="era" style="background:var(--surface-2)">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The Shift</span>
+      <h2>Built for both Industry 4.0 and 5.0</h2>
+      <p>Connected automation and human-centric resilience, working together on the same platform.</p>
+    </div>
+    <div class="grid era-split">
+      <div class="card era-card era-40" data-aos="fade-up">
+        <span class="era-tag" style="color:var(--primary)">INDUSTRY 4.0 — CONNECTED FACTORY</span>
+        <h3>Automation, IoT &amp; real-time data</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> IoT-enabled machine connectivity across every line</li>
+          <li><i class="fa-solid fa-circle-check"></i> Real-time production visibility from anywhere</li>
+          <li><i class="fa-solid fa-circle-check"></i> Predictive maintenance powered by machine learning</li>
+          <li><i class="fa-solid fa-circle-check"></i> Automated AI quality inspection</li>
+          <li><i class="fa-solid fa-circle-check"></i> Centralized cloud dashboards for every stakeholder</li>
+        </ul>
+      </div>
+      <div class="card era-card era-50" data-aos="fade-up" data-aos-delay="100">
+        <span class="era-tag" style="color:#047857">INDUSTRY 5.0 — HUMAN-CENTRIC FACTORY</span>
+        <h3>People, resilience &amp; sustainability</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> Human–AI collaboration, not replacement, on the shop floor</li>
+          <li><i class="fa-solid fa-circle-check"></i> Worker wellbeing and performance insights</li>
+          <li><i class="fa-solid fa-circle-check"></i> Resilient, adaptive production planning</li>
+          <li><i class="fa-solid fa-circle-check"></i> Smarter energy and resource consumption tracking</li>
+          <li><i class="fa-solid fa-circle-check"></i> Personalized upskilling suggestions for every worker</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Process</span>
+      <h2>From factory floor to insight in four steps</h2>
+      <p>A guided rollout designed for teams with no dedicated IT department.</p>
+    </div>
+    <div class="grid steps">
+      <div class="card step-card" data-aos="fade-up"><div class="step-num">01</div><h3>Connect</h3><p>Link machines and data sources via IoT sensors, PLCs, or simple manual entry.</p></div>
+      <div class="card step-card" data-aos="fade-up" data-aos-delay="80"><div class="step-num">02</div><h3>Monitor</h3><p>Real-time dashboards track production, machine health, quality and inventory.</p></div>
+      <div class="card step-card" data-aos="fade-up" data-aos-delay="160"><div class="step-num">03</div><h3>Predict</h3><p>AI models flag failures, defects and stock-outs before they cost you a shift.</p></div>
+      <div class="card step-card" data-aos="fade-up" data-aos-delay="240"><div class="step-num">04</div><h3>Optimize</h3><p>Get smart, plain-language suggestions and act on them with one click.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFITS ================= -->
+<section class="section" style="background:var(--surface-2)">
+  <div class="container">
+    <div class="grid" style="grid-template-columns:.8fr 1.2fr;align-items:center;gap:56px">
+      <div data-aos="fade-right">
+        <span class="eyebrow">Why teams switch</span>
+        <h2 style="font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-top:14px;line-height:1.2">Measurable impact, from week one</h2>
+        <p class="text-muted mt-16" style="line-height:1.65">Manufacturers using Smart Factory AI see faster decisions and fewer surprises — without replacing their existing machines.</p>
+      </div>
+      <div class="grid benefits" data-aos="fade-left">
+        <div class="benefit-row"><div class="b-ico"><i class="fa-solid fa-clock-rotate-left"></i></div><div><h4>Cut unplanned downtime by up to 38%</h4><p>Catch failures before they stop the line.</p></div></div>
+        <div class="benefit-row"><div class="b-ico"><i class="fa-solid fa-award"></i></div><div><h4>Fewer quality rejections</h4><p>AI-assisted inspection reduces manual error.</p></div></div>
+        <div class="benefit-row"><div class="b-ico"><i class="fa-solid fa-coins"></i></div><div><h4>Lower inventory holding costs</h4><p>Order exactly what you need, when you need it.</p></div></div>
+        <div class="benefit-row"><div class="b-ico"><i class="fa-solid fa-truck-fast"></i></div><div><h4>Better on-time delivery</h4><p>Spot bottlenecks before they delay a shipment.</p></div></div>
+        <div class="benefit-row"><div class="b-ico"><i class="fa-solid fa-eye"></i></div><div><h4>Real-time shop-floor visibility</h4><p>Every supervisor sees the same live picture.</p></div></div>
+        <div class="benefit-row"><div class="b-ico"><i class="fa-solid fa-lightbulb"></i></div><div><h4>Decisions backed by data</h4><p>Replace gut calls with live production numbers.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Customer Stories</span>
+      <h2>Trusted by manufacturers who can't afford downtime</h2>
+    </div>
+    <div class="grid testi-track">
+      <div class="card testi-card" data-aos="fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">We caught a press failure three days before it would have stopped our busiest line. That alone paid for the platform.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:var(--primary)">RK</div>
+          <div><div class="testi-name">Rohit Kapoor</div><div class="testi-role">Plant Head, Auto Components MSME</div></div>
+        </div>
+      </div>
+      <div class="card testi-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Our quality rejections dropped noticeably within the first month of using AI inspection on the assembly line.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#7C3AED">SN</div>
+          <div><div class="testi-name">Sneha Nair</div><div class="testi-role">Quality Manager, Packaging Unit</div></div>
+        </div>
+      </div>
+      <div class="card testi-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Finally a dashboard our supervisors actually open every morning. Setup took less than a week.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#047857">AP</div>
+          <div><div class="testi-name">Arjun Patil</div><div class="testi-role">Operations Director, Metal Fabrication</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="section" id="pricing" style="background:var(--surface-2)">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple plans that scale with your factory</h2>
+      <p>No hidden fees. Cancel anytime. Prices in INR, billed monthly.</p>
+    </div>
+    <div class="grid pricing-grid">
+      <div class="card price-card" data-aos="fade-up">
+        <span class="p-plan">Starter</span>
+        <div class="p-amount">₹4,999<span>/month</span></div>
+        <p class="p-desc">For small workshops getting started with digital monitoring.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Up to 10 machines</li>
+          <li><i class="fa-solid fa-check"></i> Production &amp; inventory dashboards</li>
+          <li><i class="fa-solid fa-check"></i> Daily &amp; weekly reports</li>
+          <li><i class="fa-solid fa-check"></i> Email support</li>
+        </ul>
+        <a href="{{ url_for('login') }}" class="btn btn-outline btn-block">Get Started</a>
+      </div>
+      <div class="card price-card featured" data-aos="fade-up" data-aos-delay="80">
+        <span class="p-badge">Most Popular</span>
+        <span class="p-plan">Growth</span>
+        <div class="p-amount">₹12,999<span>/month</span></div>
+        <p class="p-desc">For growing MSMEs that need AI-powered insight across the floor.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Up to 50 machines</li>
+          <li><i class="fa-solid fa-check"></i> AI predictive maintenance</li>
+          <li><i class="fa-solid fa-check"></i> AI quality inspection</li>
+          <li><i class="fa-solid fa-check"></i> Full analytics suite</li>
+          <li><i class="fa-solid fa-check"></i> Priority support</li>
+        </ul>
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-block">Get Started</a>
+      </div>
+      <div class="card price-card" data-aos="fade-up" data-aos-delay="160">
+        <span class="p-plan">Enterprise</span>
+        <div class="p-amount">Custom</div>
+        <p class="p-desc">For multi-plant operations with dedicated integration needs.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Unlimited machines &amp; sites</li>
+          <li><i class="fa-solid fa-check"></i> Custom AI model tuning</li>
+          <li><i class="fa-solid fa-check"></i> ERP / ERP-lite integrations</li>
+          <li><i class="fa-solid fa-check"></i> Dedicated account manager</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-block">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="container" style="max-width:820px">
+    <div class="section-head center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions manufacturers ask us most</h2>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+      <div class="faq-item">
+        <div class="faq-q">How long does implementation take? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Most MSMEs are live on core dashboards within 5–7 business days, since Smart Factory AI works with manual data entry as well as IoT sensors.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need new hardware or IoT sensors? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>No. You can start with manual/CSV data entry and add IoT sensors or PLC integration later as your budget allows.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is my production data secure? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Yes — data is encrypted in transit and at rest, with role-based access so operators, managers and admins only see what they need.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can the AI models be customized to my products? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>On Growth and Enterprise plans, our AI quality and predictive maintenance models can be fine-tuned on your own product images and machine data.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What support is included? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>All plans include onboarding assistance. Growth and Enterprise plans add priority support and a dedicated account contact.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact" style="background:var(--surface-2)">
+  <div class="container">
+    <div class="grid contact-grid">
+      <div data-aos="fade-right">
+        <span class="eyebrow">Get in touch</span>
+        <h2 style="font-size:clamp(24px,3vw,32px);font-weight:700;margin:14px 0 24px">Let's digitize your factory floor</h2>
+        <div class="contact-info-row"><div class="ci-ico"><i class="fa-solid fa-location-dot"></i></div><div><h4>Head Office</h4><p>MIDC Industrial Area, Pune, Maharashtra, India</p></div></div>
+        <div class="contact-info-row"><div class="ci-ico"><i class="fa-solid fa-phone"></i></div><div><h4>Call Us</h4><p>+91 98765 43210</p></div></div>
+        <div class="contact-info-row"><div class="ci-ico"><i class="fa-solid fa-envelope"></i></div><div><h4>Email</h4><p>hello@smartfactory.ai</p></div></div>
+      </div>
+      <div class="card contact-form" data-aos="fade-left">
+        <form id="contact-form">
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <div class="field"><label>Full Name</label><input class="input" required placeholder="Your name"></div>
+            <div class="field"><label>Company</label><input class="input" placeholder="Your company"></div>
+          </div>
+          <div class="field"><label>Email Address</label><input class="input" type="email" required placeholder="you@company.com"></div>
+          <div class="field"><label>Message</label><textarea class="textarea" rows="4" placeholder="Tell us about your factory…"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="section">
+  <div class="final-cta" data-aos="zoom-in">
+    <h2>Ready to see your factory in real time?</h2>
+    <p>Join hundreds of MSMEs already running Smart Factory AI on their floor.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('login') }}" class="btn" style="background:#fff;color:var(--primary)">Explore Live Dashboard</a>
+      <a href="#contact" class="btn btn-outline">Talk to Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="pub-footer">
+  <div class="container">
+    <div class="grid footer-grid">
+      <div>
+        <a href="{{ url_for('home') }}" class="brand"><div class="brand-mark"><i class="fa-solid fa-industry"></i></div>Smart Factory AI</div>
+        <p>The Industry 4.0 &amp; 5.0 platform built for small and mid-sized manufacturers.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Product</h5><ul>
+        <li><a href="#features">Features</a></li><li><a href="#era">Industry 4.0 &amp; 5.0</a></li>
+        <li><a href="#pricing">Pricing</a></li><li><a href="{{ url_for('login') }}">Dashboard</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Company</h5><ul>
+        <li><a href="#">About Us</a></li><li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li><li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Resources</h5><ul>
+        <li><a href="#faq">FAQ</a></li><li><a href="#">Documentation</a></li>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Smart Factory AI. Built for the MSME Industry 4.0 &amp; 5.0 Hackathon.</span>
+      <span>Made with <i class="fa-solid fa-heart" style="color:var(--red)"></i> for Indian manufacturing.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-stack"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

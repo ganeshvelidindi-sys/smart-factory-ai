@@ -1,0 +1,99 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Employee Management{% endblock %}
+{% block breadcrumb %}Employees{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><h1>Employee Management</h1><p>Attendance, shifts, performance and payroll overview.</p></div>
+    <div class="page-actions"><button class="btn btn-primary btn-sm"><i class="fa-solid fa-user-plus"></i> Add Employee</button></div>
+  </div>
+
+  <div class="grid stat-row">
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-users"></i></div><div class="stat-label">Total Employees</div><div class="stat-value">210</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-user-check"></i></div><div class="stat-label">Present Today</div><div class="stat-value">186</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--amber-100);color:#B45309"><i class="fa-solid fa-plane-departure"></i></div><div class="stat-label">On Leave</div><div class="stat-value">14</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-gauge"></i></div><div class="stat-label">Avg Performance</div><div class="stat-value">89.2%</div></div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:2fr 1fr">
+    <div class="card" data-aos="fade-up">
+      <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Attendance &amp; Shifts — Today</h3></div>
+      <div class="table-wrap" style="border:none">
+        <table class="data-table">
+          <thead><tr><th>Employee</th><th>Department</th><th>Shift</th><th>Status</th><th>Performance</th></tr></thead>
+          <tbody>
+            {% for e in employees %}
+            <tr>
+              <td style="font-weight:600">{{ e.name }} <span class="mono text-muted" style="font-size:11px">{{ e.id }}</span></td>
+              <td class="text-muted">{{ e.dept }}</td>
+              <td class="mono">{{ e.shift }}</td>
+              <td>
+                {% if e.status=='present' %}<span class="badge badge-green"><span class="badge-dot"></span>Present</span>
+                {% elif e.status=='leave' %}<span class="badge badge-amber"><span class="badge-dot"></span>On Leave</span>
+                {% else %}<span class="badge badge-red"><span class="badge-dot"></span>Absent</span>{% endif %}
+              </td>
+              <td>
+                <div class="flex items-center gap-8">
+                  <div class="progress thin" style="width:70px"><span style="width:{{ e.performance }}%;background:{{ '#10B981' if e.performance>=85 else ('#F59E0B' if e.performance>=70 else '#EF4444') }}"></span></div>
+                  <span class="mono" style="font-size:12px">{{ e.performance }}%</span>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card chart-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="cc-head"><div><h3>Headcount by Department</h3></div></div>
+      <div style="height:280px"><canvas id="chart-departments"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid mt-24" style="grid-template-columns:1fr 1.3fr">
+    <div class="card" data-aos="fade-up">
+      <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Leave Requests</h3></div>
+      <div style="padding:8px 16px 18px">
+        {% for l in leave_requests %}
+        <div class="flex justify-between items-center" style="padding:12px 4px;border-bottom:1px solid var(--border)">
+          <div>
+            <div style="font-size:13.5px;font-weight:600">{{ l.emp }}</div>
+            <div style="font-size:12px;color:var(--text-muted)">{{ l.type }} · {{ l.from }} → {{ l.to }}</div>
+          </div>
+          {% if l.status=='approved' %}<span class="badge badge-green"><span class="badge-dot"></span>Approved</span>
+          {% else %}<span class="badge badge-amber"><span class="badge-dot"></span>Pending</span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+      <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Salary Overview by Department</h3></div>
+      <div class="table-wrap" style="border:none">
+        <table class="data-table">
+          <thead><tr><th>Department</th><th>Headcount</th><th>Avg. Salary</th><th>Total Cost / mo</th></tr></thead>
+          <tbody>
+            {% for s in salary %}
+            <tr>
+              <td style="font-weight:600">{{ s.dept }}</td>
+              <td class="mono">{{ s.headcount }}</td>
+              <td class="mono">₹{{ '{:,}'.format(s.avgSalary) }}</td>
+              <td class="mono">₹{{ '{:,}'.format(s.totalCost) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+  window.__rebuildCharts = function(){ renderDepartmentChart('chart-departments'); };
+  window.__rebuildCharts();
+</script>
+{% endblock %}

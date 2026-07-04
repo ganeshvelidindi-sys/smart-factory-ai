@@ -1,0 +1,85 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Reports{% endblock %}
+{% block breadcrumb %}Reports{% endblock %}
+
+{% block content %}
+<div class="page" id="report-root">
+  <div class="page-head">
+    <div><h1>Reports</h1><p>Generate and export production reports across any time period.</p></div>
+    <div class="page-actions no-print">
+      <button class="btn btn-outline btn-sm" id="export-excel"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
+      <button class="btn btn-primary btn-sm" id="export-pdf"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+    </div>
+  </div>
+
+  <div class="tabs-pill no-print" style="width:fit-content;margin-bottom:22px">
+    <button class="active" data-period="daily">Daily</button>
+    <button data-period="weekly">Weekly</button>
+    <button data-period="monthly">Monthly</button>
+    <button data-period="yearly">Yearly</button>
+  </div>
+
+  <div class="grid stat-row">
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fa-solid fa-boxes-packing"></i></div><div class="stat-label">Units Produced</div><div class="stat-value">45,510</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--secondary-100);color:#047857"><i class="fa-solid fa-percent"></i></div><div class="stat-label">Avg Efficiency</div><div class="stat-value">97.4%</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:var(--red-100);color:#B91C1C"><i class="fa-solid fa-ban"></i></div><div class="stat-label">Rejects</div><div class="stat-value">120</div></div>
+    <div class="card stat-card"><div class="stat-icon" style="background:rgba(139,92,246,.14);color:#7C3AED"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-label">Revenue</div><div class="stat-value">₹47L</div></div>
+  </div>
+
+  <div class="card chart-card mt-24" data-aos="fade-up">
+    <div class="cc-head"><div><h3>Production Report</h3><div class="cc-sub" id="report-period-label">Daily view — current week</div></div></div>
+    <div style="height:280px"><canvas id="chart-reports"></canvas></div>
+  </div>
+
+  <div class="card mt-24" data-aos="fade-up">
+    <div style="padding:20px 20px 4px"><h3 style="font-size:15px;font-weight:700">Report Detail</h3></div>
+    <div class="table-wrap" style="border:none">
+      <table class="data-table" id="report-table">
+        <thead><tr><th>Date</th><th>Shift</th><th>Target</th><th>Actual</th><th>Rejects</th><th>Efficiency</th></tr></thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td class="mono">{{ r.date }}</td>
+            <td>Shift {{ r.shift }}</td>
+            <td class="mono">{{ r.target }}</td>
+            <td class="mono">{{ r.actual }}</td>
+            <td class="mono">{{ r.rejects }}</td>
+            <td class="mono">{{ r.efficiency }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+  window.__rebuildCharts = function(){ renderReportsChart('chart-reports'); };
+  window.__rebuildCharts();
+
+  document.querySelectorAll('[data-period]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-period]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const labels = { daily:'Daily view — current week', weekly:'Weekly view — current month', monthly:'Monthly view — current year', yearly:'Yearly view — last 5 years' };
+      document.getElementById('report-period-label').textContent = labels[btn.dataset.period];
+      toast('Report updated', 'Showing ' + btn.dataset.period + ' data', 'info');
+    });
+  });
+
+  document.getElementById('export-pdf').addEventListener('click', ()=>{
+    toast('Preparing PDF', 'Opening print dialog — choose "Save as PDF".', 'info');
+    setTimeout(()=> window.print(), 400);
+  });
+
+  document.getElementById('export-excel').addEventListener('click', ()=>{
+    const table = document.getElementById('report-table');
+    const wb = XLSX.utils.table_to_book(table, { sheet: 'Production Report' });
+    XLSX.writeFile(wb, 'smart-factory-production-report.xlsx');
+    toast('Excel exported', 'smart-factory-production-report.xlsx downloaded', 'success');
+  });
+</script>
+{% endblock %}
